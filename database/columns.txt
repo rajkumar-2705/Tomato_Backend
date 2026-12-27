@@ -1,0 +1,69 @@
+﻿    table_name     |     column_name     |        data_type         | is_nullable |      column_default       
+-------------------+---------------------+--------------------------+-------------+---------------------------
+ customers         | id                  | uuid                     | NO          | gen_random_uuid()
+ customers         | user_id             | uuid                     | NO          | 
+ customers         | address             | text                     | YES         | 
+ customers         | latitude            | double precision         | YES         | 
+ customers         | longitude           | double precision         | YES         | 
+ customers         | created_at          | timestamp with time zone | YES         | now()
+ order_items       | id                  | uuid                     | NO          | gen_random_uuid()
+ order_items       | order_id            | uuid                     | NO          | 
+ order_items       | item_name           | character varying        | NO          | 
+ order_items       | quantity            | integer                  | NO          | 
+ order_items       | unit_price          | numeric                  | NO          | 
+ order_items       | subtotal            | numeric                  | NO          | 
+ orders            | id                  | uuid                     | NO          | gen_random_uuid()
+ orders            | customer_id         | uuid                     | NO          | 
+ orders            | restaurant_id       | uuid                     | NO          | 
+ orders            | status              | USER-DEFINED             | NO          | 'PLACED'::order_status
+ orders            | total               | numeric                  | NO          | 
+ orders            | payment_status      | USER-DEFINED             | NO          | 'PENDING'::payment_status
+ orders            | idempotency_key     | character varying        | NO          | 
+ orders            | delivery_latitude   | double precision         | YES         | 
+ orders            | delivery_longitude  | double precision         | YES         | 
+ orders            | created_at          | timestamp with time zone | YES         | now()
+ orders            | updated_at          | timestamp with time zone | YES         | now()
+ payments          | id                  | uuid                     | NO          | gen_random_uuid()
+ payments          | order_id            | uuid                     | NO          | 
+ payments          | amount              | numeric                  | NO          | 
+ payments          | status              | USER-DEFINED             | NO          | 'PENDING'::payment_status
+ payments          | provider_payment_id | character varying        | YES         | 
+ payments          | created_at          | timestamp with time zone | YES         | now()
+ payments          | updated_at          | timestamp with time zone | YES         | now()
+ restaurants       | id                  | uuid                     | NO          | gen_random_uuid()
+ restaurants       | user_id             | uuid                     | YES         | 
+ restaurants       | name                | character varying        | NO          | 
+ restaurants       | address             | text                     | YES         | 
+ restaurants       | latitude            | double precision         | NO          | 
+ restaurants       | longitude           | double precision         | NO          | 
+ restaurants       | is_open             | boolean                  | YES         | true
+ restaurants       | created_at          | timestamp with time zone | YES         | now()
+ rider_assignments | id                  | uuid                     | NO          | gen_random_uuid()
+ rider_assignments | order_id            | uuid                     | NO          | 
+ rider_assignments | rider_id            | uuid                     | NO          | 
+ rider_assignments | assigned_at         | timestamp with time zone | YES         | now()
+ rider_assignments | released_at         | timestamp with time zone | YES         | 
+ rider_offers      | id                  | uuid                     | NO          | gen_random_uuid()
+ rider_offers      | order_id            | uuid                     | NO          | 
+ rider_offers      | rider_id            | uuid                     | NO          | 
+ rider_offers      | status              | USER-DEFINED             | NO          | 'PENDING'::offer_status
+ rider_offers      | expires_at          | timestamp with time zone | NO          | 
+ rider_offers      | created_at          | timestamp with time zone | YES         | now()
+ riders            | id                  | uuid                     | NO          | gen_random_uuid()
+ riders            | user_id             | uuid                     | NO          | 
+ riders            | capacity            | integer                  | NO          | 2
+ riders            | current_load        | integer                  | NO          | 0
+ riders            | is_available        | boolean                  | YES         | true
+ riders            | last_seen_at        | timestamp with time zone | YES         | 
+ riders            | created_at          | timestamp with time zone | YES         | now()
+ users             | id                  | uuid                     | NO          | gen_random_uuid()
+ users             | name                | character varying        | NO          | 
+ users             | email               | character varying        | NO          | 
+ users             | phone               | character varying        | NO          | 
+ users             | password_hash       | text                     | NO          | 
+ users             | role                | USER-DEFINED             | NO          | 
+ users             | is_active           | boolean                  | YES         | true
+ users             | created_at          | timestamp with time zone | YES         | now()
+ users             | updated_at          | timestamp with time zone | YES         | now()
+(65 rows)
+
